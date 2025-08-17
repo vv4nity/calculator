@@ -1,0 +1,252 @@
+/* === Body and Background === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(-45deg, #1f1d1d, #c25c57, #ffffff, #d0d267);
+  background-size: 600% 600%;
+  animation: gradientMove 20s ease infinite;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* No scroll */
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Main App Container === */
+.app {
+  display: flex;
+  background-color: #121212;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 90%;
+  max-width: 900px; /* SMALLER */
+  height: 95vh;      /* SMALLER height */
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 150px; /* smaller sidebar */
+  background-color: #111;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.label {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.credit {
+  font-size: 0.7rem;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.history-title {
+  margin-top: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #fff;
+  border-bottom: 1px solid #555;
+  padding-bottom: 3px;
+}
+
+.history {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.7rem;
+  color: #bbb;
+  max-height: 150px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.clear-history-btn {
+  background-color: #444;
+  color: white;
+  font-size: 0.65rem;
+  border: none;
+  padding: 5px;
+  border-radius: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.clear-history-btn:hover {
+  background-color: #e74c3c;
+}
+
+/* === Calculator Section === */
+.calculator {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+.top-bar.left {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+#modeToggle {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#modeToggle:hover {
+  background-color: #e74c3c;
+}
+
+/* Display */
+.display-wrapper {
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+.expression {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.display {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  transition: all 0.4s ease;
+}
+
+.display.preview {
+  color: #aaa;
+  font-weight: normal;
+  transform: scale(0.95);
+}
+
+.display.final {
+  color: white;
+  font-weight: bold;
+  transform: scale(1.05);
+}
+
+/* === Buttons Grid === */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.row3 {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.extra-functions {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.extra-functions button {
+  font-size: 0.8rem;
+  padding: 10px;
+}
+
+.number-grid {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* === Button Styles === */
+button {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: white;
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+button:active,
+button.active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Special Buttons */
+.equals {
+  background-color: #ff4d30;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.clear {
+  background-color: #ff3b30;
+  color: white;
+  font-weight: bold;
+}
+
+.ans {
+  background-color: #555;
+  color: white;
+  font-weight: bold;
+}
+
+.ans:hover {
+  background-color: #777;
+}
+
+.del {
+  background-color: #666;
+  font-weight: bold;
+}

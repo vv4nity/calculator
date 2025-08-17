@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="JABON-calculator.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <p class="label">Calculator</p>
+      <p class="credit">Made by Emanuel Jabon</p>
+      <p class="history-title">History</p>
+      <ul id="history" class="history"></ul>
+      <button id="clearHistory" class="clear-history-btn">No History</button>
+    </aside>
+
+    <main class="calculator">
+      <div class="top-bar left">
+        <button id="modeToggle" class="mode-button">DEG</button>
+      </div>
+
+      <div class="display-wrapper">
+        <div class="expression" id="expression">0</div>
+        <div class="display" id="display">0</div>
+      </div>
+
+      <div class="buttons">
+        <!-- Row 1 -->
+        <button>(</button>
+        <button>)</button>
+        <button>!</button>
+        <button>√</button>
+        <button>^</button>
+        <button>π</button>
+
+        <!-- Row 2 -->
+        <button>sin</button>
+        <button>cos</button>
+        <button>tan</button>
+        <button>log</button>
+        <button>ln</button>
+        <button>e</button>
+
+        <!-- Row 3 -->
+        <div class="row3">
+          <button class="del">DEL</button>
+          <button class="clear">C</button>
+          <button>/</button>
+          <button>÷</button>
+        </div>
+
+        <!-- Extra Functions -->
+        <div class="extra-functions">
+          <button id="toBin">BIN</button>
+          <button id="toOct">OCT</button>
+          <button id="toHex">HEX</button>
+          <button id="ms">MS</button>
+          <button id="mr">MR</button>
+          <button id="mc">MC</button>
+          <button id="mplus">M+</button>
+          <button id="mminus">M-</button>
+        </div>
+
+        <!-- Numbers and Operators -->
+        <div class="number-grid">
+          <button>1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>+</button>
+
+          <button>4</button>
+          <button>5</button>
+          <button>6</button>
+          <button>-</button>
+
+          <button>7</button>
+          <button>8</button>
+          <button>9</button>
+          <button>×</button>
+
+          <button>0</button>
+          <button>.</button>
+          <button class="ans">Ans</button>
+          <button class="equals">=</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="JABON-calculator.js"></script>
+</body>
+</html>
